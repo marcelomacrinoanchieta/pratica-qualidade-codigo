@@ -6,7 +6,11 @@ export default [
   js.configs.recommended,
   {
     languageOptions: {
-      globals: globals.node,
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+        ...globals.jest,
+      },
     },
     rules: {
       'no-unused-vars': 'error', // Proíbe variáveis declaradas sem uso

@@ -1,0 +1,42 @@
+name: Pipeline de Integracao Continua (CI)
+
+# Gatilho: dispara em todo push ou Pull Request para a branch main
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  qualidade-e-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Baixa o código do repositório na máquina virtual da CI
+      - name: Baixar codigo (Checkout)
+        uses: actions/checkout@v4
+
+      # Configura o ambiente Node.js
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      # Etapa 1: Dependências
+      - name: 1. Instalar dependencias (npm ci)
+        run: npm ci
+
+      # Etapa 2: Linting (ESLint + Prettier)
+      - name: 2. Linting (ESLint e Prettier)
+        run: |
+          npm run lint
+          npm run format:check
+
+      # Etapa 3: Testes automatizados (Jest + Testing Library)
+      - name: 3. Executar testes
+        run: npm test
+
+      # Etapa 4: Build do projeto
+      - name: 4. Build do projeto
+        run: npm run build
