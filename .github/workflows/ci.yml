@@ -3,9 +3,9 @@ name: Pipeline de Integracao Continua (CI)
 # Gatilho: dispara em todo push ou Pull Request para a branch main
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   qualidade-e-build:
