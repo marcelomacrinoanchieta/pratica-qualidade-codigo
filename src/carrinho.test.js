@@ -4,7 +4,7 @@ const { calcularTotal, renderizarCarrinho } = require('./carrinho');
 
 describe('Testes Unitários (Jest) - calcularTotal', () => {
   test('deve calcular o valor total com 15% de desconto', () => {
-    expect(calcularTotal(250, 2)).toBe(500);
+    expect(calcularTotal(250, 2)).toBe(425);
   });
 
   test('deve retornar 0 quando a quantidade for 0', () => {
